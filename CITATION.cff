@@ -5,5 +5,6 @@ title: "ORAEC-TF: Open Richly Annotated Egyptian Corpus to Text-Fabric converter
 authors:
   - family-names: Sosnovshchenko
     given-names: Oleksandr (Alex)
+    orcid: "https://orcid.org/0009-0004-3846-8829"
 repository-code: https://github.com/alexsosn/ORAEC-TF
 license: MIT
