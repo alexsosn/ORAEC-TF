@@ -1,10 +1,12 @@
 # ORAEC-TF
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25841811.svg)](https://doi.org/10.5281/zenodo.25841811)
+
 ORAEC-TF converts the [Open Richly Annotated Egyptian Corpus (ORAEC)](https://github.com/oraec/corpus_raw_data) into a native [Text-Fabric](https://annotation.github.io/text-fabric/) corpus.
 
 ## Status
 
-**Unpublished software release candidate (`0.1.0rc1`): no released TF corpus or bundled corpus data.** The candidate is not yet published as a GitHub Release. The pinned-source native schema v3 writer, complete independent source-conservation audit, standard Text-Fabric advanced app, researcher reference, and upstream Agora adapter are implemented and tested. Offline dependency packaging issue #59 passed in merged PR #97; final standalone software-only publication and exact-head qualification remain gated by issue #12. Downstream Agora marketplace registration (#224) is a separate integration milestone, not a prerequisite for publishing the converter package.
+**[ORAEC-TF v0.1.0rc1](https://github.com/alexsosn/ORAEC-TF/releases/tag/v0.1.0rc1) is a software-only prerelease.** It includes the converter and standard Text-Fabric app. There is no released TF corpus or bundled corpus data. Acquire the pinned ORAEC source separately to generate the corpus locally. The [Zenodo record](https://doi.org/10.5281/zenodo.25841811) cites this software version.
 
 The [software release operator runbook](docs/software-release-runbook.md) documents the exact-head manual CI, immutable tag, guarded publication, and independently verified published-asset steps. The GitHub Release has not yet been created; follow the runbook only after the current main head has passed its own release gates.
 
@@ -78,7 +80,7 @@ standard app. Each target needs its own compatible wheelhouse. See
 [`docs/installed-distribution.md`](docs/installed-distribution.md).
 Upstream [tf-build #60](https://github.com/alexsosn/tf-build/issues/60) now has a
 published candidate; ORAEC-TF issue #59 has passed its separately verified consumer acceptance gate.
-ORAEC's own software release and full-corpus release-head checks remain under #12.
+See [issue #12](https://github.com/alexsosn/ORAEC-TF/issues/12) for the release qualification results.
 
 
 ## Local Text-Fabric conversion (development builds)
@@ -126,11 +128,7 @@ from `oraec_tf.text_codec` after loading the standard Fabric API. It is
 `F.bibliography.v(text_node)`. Full-source independent CI reconstructs and
 verifies every source string, including standalone CR and CRLF.
 
-By default the converter excludes both Karnak mapping tables. Direct local `oraec-tf convert --include-karnak` explicitly includes both text and lemma crosswalks as native TF `external_ref` nodes and `external` edges, retaining source filename provenance and one-to-many relations (#85). Agora's adapter does not enable this option. Karnak licence clarification does not block the software-only v0.1.0 release because the software package ships no upstream source or generated corpus data. The question remains open for any later publication or hosted redistribution of Karnak-bearing TF datasets (#17). This is a development conversion path;
-independent raw-source-to-TF validation (#8), the TF advanced app (#9),
-researcher documentation (#10), and the upstream Agora materializer (#11)
-are implemented and tested. Final 0.1.0 release verification and downstream
-Agora registration remain separate gates (#12 and Agora #224).
+By default the converter excludes both Karnak mapping tables. Direct local `oraec-tf convert --include-karnak` explicitly includes both text and lemma crosswalks as native TF `external_ref` nodes and `external` edges, retaining source filename provenance and one-to-many relations (#85). Agora's adapter does not enable this option. Karnak licence clarification does not block the software-only v0.1.0 release because the software package ships no upstream source or generated corpus data. The question remains open for any later publication or hosted redistribution of Karnak-bearing TF datasets (#17). Downstream integration is tracked in [Agora #224](https://github.com/alexsosn/Agora/issues/224).
 
 ### Optional local Karnak crosswalks
 

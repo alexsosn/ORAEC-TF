@@ -47,10 +47,11 @@ def test_real_wheel_and_installed_smoke_enforce_candidate_version() -> None:
     assert smoke["ORAEC_VERSION"] == CANDIDATE
 
 
-def test_readme_clearly_identifies_unpublished_candidate() -> None:
+def test_readme_clearly_identifies_published_candidate() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert CANDIDATE in readme
-    assert "not yet published" in readme
+    assert f"/releases/tag/v{CANDIDATE}" in readme
+    assert "https://doi.org/10.5281/zenodo.25841811" in readme
     assert "issue #12" in readme
     assert "tf-build==0.1.0rc1" in readme
 
