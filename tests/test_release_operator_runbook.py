@@ -56,7 +56,7 @@ def test_release_runbook_has_software_only_consumer_checks() -> None:
 def test_public_readme_links_release_runbook_without_claiming_a_release() -> None:
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     assert "[software release operator runbook](docs/software-release-runbook.md)" in readme
-    assert "Unpublished software release candidate" in readme
+    assert "software-only prerelease" in readme
 
 
 def test_tag_probe_must_not_silence_remote_authentication_failure() -> None:
