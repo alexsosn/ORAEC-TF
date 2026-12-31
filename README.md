@@ -6,7 +6,7 @@ ORAEC-TF converts the [Open Richly Annotated Egyptian Corpus (ORAEC)](https://gi
 
 ## Status
 
-**[ORAEC-TF v0.1.0rc1](https://github.com/alexsosn/ORAEC-TF/releases/tag/v0.1.0rc1) is a software-only prerelease.** It includes the converter and standard Text-Fabric app. Acquire the pinned ORAEC source separately to generate the corpus locally. The [Zenodo record](https://doi.org/10.5281/zenodo.25841811) cites this software version.
+**[ORAEC-TF v0.1.0rc1](https://github.com/alexsosn/ORAEC-TF/releases/tag/v0.1.0rc1) is a software-only prerelease.** It includes the converter and standard Text-Fabric app. There is no released TF corpus or bundled corpus data. Acquire the pinned ORAEC source separately to generate the corpus locally. The [Zenodo record](https://doi.org/10.5281/zenodo.25841811) cites this software version.
 
 The [software release operator runbook](docs/software-release-runbook.md) documents the exact-head manual CI, immutable tag, guarded publication, and independently verified published-asset steps. The GitHub Release has not yet been created; follow the runbook only after the current main head has passed its own release gates.
 
