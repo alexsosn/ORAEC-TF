@@ -24,12 +24,12 @@ def _audit(which: str, archive: Path) -> None:
 
 def _wheel(path: Path, extra: str | None = None, *, symlink: bool = False) -> Path:
     members = {
-        "oraec_tf/__init__.py": "version = '0.1.0rc1'",
+        "oraec_tf/__init__.py": "version = '0.1.0rc2'",
         "oraec_tf/schema_core.json": "{}",
         "oraec_tf/tf_app/config.yaml": "apiVersion: 3",
-        "oraec_tf-0.1.0rc1.dist-info/METADATA": "Name: oraec-tf",
-        "oraec_tf-0.1.0rc1.dist-info/WHEEL": "Wheel-Version: 1.0",
-        "oraec_tf-0.1.0rc1.dist-info/RECORD": "",
+        "oraec_tf-0.1.0rc2.dist-info/METADATA": "Name: oraec-tf",
+        "oraec_tf-0.1.0rc2.dist-info/WHEEL": "Wheel-Version: 1.0",
+        "oraec_tf-0.1.0rc2.dist-info/RECORD": "",
     }
     with zipfile.ZipFile(path, "w") as archive:
         for name, content in members.items():
@@ -46,7 +46,7 @@ def _wheel(path: Path, extra: str | None = None, *, symlink: bool = False) -> Pa
 
 
 def _sdist(path: Path, extra: str | None = None, *, symlink: bool = False) -> Path:
-    prefix = "oraec_tf-0.1.0rc1/"
+    prefix = "oraec_tf-0.1.0rc2/"
     members = [
         "README.md", "pyproject.toml", "schema/core.json",
         "src/oraec_tf/__init__.py", "src/oraec_tf/tf_app/config.yaml",
@@ -80,13 +80,13 @@ def test_wheel_allows_packager_generated_license_scope_but_no_other_license_file
     _audit(
         "audit_wheel",
         _wheel(tmp_path / "licensed.whl",
-               "oraec_tf-0.1.0rc1.dist-info/licenses/LICENSE_SCOPE.md"),
+               "oraec_tf-0.1.0rc2.dist-info/licenses/LICENSE_SCOPE.md"),
     )
     with pytest.raises(ValueError, match="non-software wheel member"):
         _audit(
             "audit_wheel",
             _wheel(tmp_path / "unexpected-license.whl",
-                   "oraec_tf-0.1.0rc1.dist-info/licenses/UNREVIEWED.md"),
+                   "oraec_tf-0.1.0rc2.dist-info/licenses/UNREVIEWED.md"),
         )
 
 

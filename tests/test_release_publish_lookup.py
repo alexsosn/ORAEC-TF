@@ -79,7 +79,7 @@ def test_release_publication_requires_confirmed_absence(
         "RUNNER_TEMP": str(tmp_path),
         "GH_TOKEN": "synthetic-test-token",
         "GITHUB_REPOSITORY": "alexsosn/ORAEC-TF",
-        "RELEASE_TAG": "v0.1.0rc1",
+        "RELEASE_TAG": "v0.1.0rc2",
         "RELEASE_SOURCE": "a" * 40,
     }
     result = subprocess.run(
@@ -92,11 +92,11 @@ def test_release_publication_requires_confirmed_absence(
     )
     curl_args = (tmp_path / "curl-args.txt").read_text(encoding="utf-8")
     assert "Authorization: Bearer synthetic-test-token" in curl_args
-    assert "https://api.github.com/repos/alexsosn/ORAEC-TF/releases/tags/v0.1.0rc1" in curl_args
+    assert "https://api.github.com/repos/alexsosn/ORAEC-TF/releases/tags/v0.1.0rc2" in curl_args
     assert "--connect-timeout" in curl_args
     assert "--max-time" in curl_args
     assert "--write-out" in curl_args
     assert (result.returncode == 0) is should_create, result.stderr
     assert sentinel.exists() is should_create, result.stderr
     if should_create:
-        assert "release create v0.1.0rc1" in sentinel.read_text(encoding="utf-8")
+        assert "release create v0.1.0rc2" in sentinel.read_text(encoding="utf-8")

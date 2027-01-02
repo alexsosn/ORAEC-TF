@@ -1,15 +1,15 @@
-# ORAEC-TF 0.1.0rc1: software release operator runbook
+# ORAEC-TF 0.1.0rc2: software release operator runbook
 
-This is an **operator procedure**, not a claim that a release exists. As of
-2026-11-15, `v0.1.0rc1` is **not tagged or published**. Parent issue [#12](https://github.com/alexsosn/ORAEC-TF/issues/12)
-remains open until an independently verified software release exists.
+This is an **operator procedure**, not a claim that a release exists. Check the
+[releases page](https://github.com/alexsosn/ORAEC-TF/releases) for what is
+published (parent issue [#12](https://github.com/alexsosn/ORAEC-TF/issues/12)).
 The public consumer check is [#106](https://github.com/alexsosn/ORAEC-TF/issues/106).
 
 The release contains **no ORAEC source data**, generated Text-Fabric corpus, or
 compiled Context-Fabric caches. Its only assets are:
 
-- `oraec_tf-0.1.0rc1-py3-none-any.whl`
-- `oraec_tf-0.1.0rc1.tar.gz`
+- `oraec_tf-0.1.0rc2-py3-none-any.whl`
+- `oraec_tf-0.1.0rc2.tar.gz`
 - `release-manifest.json` (SHA256 digests, sizes and source commit)
 
 The converter software is MIT licensed; upstream texts retain their own terms
@@ -36,8 +36,8 @@ test "$SHA" = "$(git rev-parse origin/main)"
 printf 'Planned immutable software release SHA: %s\n' "$SHA"
 ```
 
-The current software version must be `0.1.0rc1` in
-`pyproject.toml`, and the required release tag will be `v0.1.0rc1`.
+The current software version must be `0.1.0rc2` in
+`pyproject.toml`, and the required release tag will be `v0.1.0rc2`.
 If that tag or GitHub Release already exists, **stop**; do not retag,
 force-push or overwrite it.
 
@@ -106,19 +106,19 @@ git fetch origin main
 test "$SHA" = "$(git rev-parse HEAD)"
 test "$SHA" = "$(git rev-parse origin/main)"
 # Local tag must not be overwritten, either.
-if git rev-parse --quiet --verify refs/tags/v0.1.0rc1 >/dev/null; then
+if git rev-parse --quiet --verify refs/tags/v0.1.0rc2 >/dev/null; then
   echo "Local tag already exists: stop and inspect it" >&2
   exit 1
 fi
 # A remote/network/auth failure aborts under set -e. Missing tags return empty output.
-remote_tag="$(git ls-remote --refs origin refs/tags/v0.1.0rc1)"
+remote_tag="$(git ls-remote --refs origin refs/tags/v0.1.0rc2)"
 test -z "$remote_tag" || {
   echo "Remote tag already exists: stop and inspect it" >&2
   exit 1
 }
-git tag -a v0.1.0rc1 "$SHA" -m "ORAEC-TF v0.1.0rc1 software-only prerelease"
-git push origin refs/tags/v0.1.0rc1
-gh workflow run software-release.yml --ref main -f tag=v0.1.0rc1 --repo "$REPO"
+git tag -a v0.1.0rc2 "$SHA" -m "ORAEC-TF v0.1.0rc2 software-only prerelease"
+git push origin refs/tags/v0.1.0rc2
+gh workflow run software-release.yml --ref main -f tag=v0.1.0rc2 --repo "$REPO"
 ```
 
 The `git ls-remote` check must succeed; a network or authentication error
@@ -141,13 +141,13 @@ SHA that passed every gate in step 2:
 set -euo pipefail
 git fetch origin main --tags
 test "$SHA" = "$(git rev-parse origin/main)"
-test "$SHA" = "$(git rev-parse 'refs/tags/v0.1.0rc1^{commit}')"
+test "$SHA" = "$(git rev-parse 'refs/tags/v0.1.0rc2^{commit}')"
 ```
 
 Now inspect the release lookup **separately**:
 
 ```bash
-gh release view v0.1.0rc1 --repo "$REPO"
+gh release view v0.1.0rc2 --repo "$REPO"
 ```
 
 If it succeeds, a release already exists: do not dispatch again. If it
@@ -156,7 +156,7 @@ authorization or network failure), and the exact-SHA gates remain green,
 manually retry only the original guarded publication workflow:
 
 ```bash
-gh workflow run software-release.yml --ref main -f tag=v0.1.0rc1 --repo "$REPO"
+gh workflow run software-release.yml --ref main -f tag=v0.1.0rc2 --repo "$REPO"
 ```
 
 Do not place that last command in an unconditional shell fallback from a
@@ -167,15 +167,15 @@ select an appropriately versioned future release instead.
 ## 4. Independently check the published bytes before calling #12 complete
 
 Do this **only after** the release job succeeds and
-`gh release view v0.1.0rc1 --repo "$REPO"` confirms a published prerelease.
+`gh release view v0.1.0rc2 --repo "$REPO"` confirms a published prerelease.
 Use an empty destination directory:
 
 ```bash
 mkdir -p build/published-release-check
-gh release download v0.1.0rc1 --repo "$REPO" \
+gh release download v0.1.0rc2 --repo "$REPO" \
   --dir build/published-release-check \
-  --pattern 'oraec_tf-0.1.0rc1-py3-none-any.whl' \
-  --pattern 'oraec_tf-0.1.0rc1.tar.gz' \
+  --pattern 'oraec_tf-0.1.0rc2-py3-none-any.whl' \
+  --pattern 'oraec_tf-0.1.0rc2.tar.gz' \
   --pattern 'release-manifest.json'
 python scripts/verify_release_assets.py \
   --verify-staged build/published-release-check \

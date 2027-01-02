@@ -35,12 +35,11 @@ def test_browser_clone_install_uses_actual_hash_pinned_dependency() -> None:
     requirement = (ROOT / "requirements/tf-build.txt").read_text(encoding="utf-8")
     project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     assert requirement.splitlines()[-1] in project
-    assert "tf_build-0.1.0rc1-py3-none-any.whl#sha256=" in requirement
+    assert "tf_build-0.1.0rc3-py3-none-any.whl#sha256=" in requirement
 
 
 def test_browser_guide_has_no_resolved_packaging_blocker() -> None:
     guide = GUIDE.read_text(encoding="utf-8")
     assert "blocked under #59" not in guide
     assert "installed-distribution.md" in guide
-    assert "0.1.0rc1" in guide
-    assert "unpublished" in guide.lower()
+    assert "0.1.0rc2" in guide

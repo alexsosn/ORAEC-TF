@@ -6,7 +6,7 @@ ORAEC-TF converts the [Open Richly Annotated Egyptian Corpus (ORAEC)](https://gi
 
 ## Status
 
-**[ORAEC-TF v0.1.0rc1](https://github.com/alexsosn/ORAEC-TF/releases/tag/v0.1.0rc1) is a software-only prerelease.** It includes the converter and standard Text-Fabric app. There is no released TF corpus or bundled corpus data. Acquire the pinned ORAEC source separately to generate the corpus locally. The [Zenodo record](https://doi.org/10.5281/zenodo.25841811) cites this software version.
+**[ORAEC-TF v0.1.0rc2](https://github.com/alexsosn/ORAEC-TF/releases/tag/v0.1.0rc2) is a software-only prerelease.** It includes the converter and standard Text-Fabric app. There is no released TF corpus or bundled corpus data. Acquire the pinned ORAEC source separately to generate the corpus locally. The [Zenodo record](https://doi.org/10.5281/zenodo.25841811) was created for v0.1.0rc1, whose wheel plain `pip` cannot install; use v0.1.0rc2.
 
 The [software release operator runbook](docs/software-release-runbook.md) documents the exact-head manual CI, immutable tag, guarded publication, and independently verified published-asset steps. The GitHub Release has not yet been created; follow the runbook only after the current main head has passed its own release gates.
 
@@ -64,8 +64,8 @@ oraec-tf verify-source upstream/corpus_raw_data
 
 The fetch command acquires the exact supported immutable Git commit into a clean detached checkout. Alternate revisions must also be full 40-hex commit IDs; branches, tags, abbreviated SHAs, and dirty worktrees are rejected. `verify-source` applies the same identity contract to an existing local checkout, requiring the Git **worktree root**. Acquisition uses tf-build's pinned, bounded Git subprocesses and atomic no-clobber publication; the published checkout retains neither the origin remote URL nor transient `FETCH_HEAD` metadata. Conversion itself remains network-free; Agora owns acquisition and then invokes ORAEC-TF on the verified local source directory.
 
-**Published dependency:** package metadata requires the hash-pinned `tf-build==0.1.0rc1`
-[tf-build release wheel](https://github.com/alexsosn/tf-build/releases/tag/v0.1.0rc1)
+**Published dependency:** package metadata requires the hash-pinned `tf-build==0.1.0rc3`
+[tf-build release wheel](https://github.com/alexsosn/tf-build/releases/tag/v0.1.0rc3)
 by direct URL, because tf-build is not on PyPI. Plain `pip install .` therefore
 works, and installing the converter no longer requires Git. Git is still
 needed for the separate source-acquisition command.

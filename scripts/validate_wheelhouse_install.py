@@ -16,9 +16,9 @@ import zipfile
 from email.parser import Parser
 from pathlib import Path
 
-ORAEC_VERSION = "0.1.0rc1"
-TF_BUILD_VERSION = "0.1.0rc1"
-TF_BUILD_SHA256 = "dff2a14c0299422b4716217d04e6d43b47e714f4dacdb21d9939292051e82c9a"
+ORAEC_VERSION = "0.1.0rc2"
+TF_BUILD_VERSION = "0.1.0rc3"
+TF_BUILD_SHA256 = "0ec0772628d4d6df1c6e641582d0a9111db9cd5f1483b2812afb1449b217a7cd"
 TF_BUILD_REQUIREMENT = (
     "tf-build @ https://github.com/alexsosn/tf-build/releases/download/"
     f"v{TF_BUILD_VERSION}/tf_build-{TF_BUILD_VERSION}-py3-none-any.whl#sha256={TF_BUILD_SHA256}"

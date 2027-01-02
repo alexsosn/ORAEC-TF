@@ -16,7 +16,7 @@ from pathlib import Path
 from runpy import run_path
 from typing import Any
 
-VERSION = "0.1.0rc1"
+VERSION = "0.1.0rc2"
 FORMAT = "oraec-software-release-assets-v1"
 
 
