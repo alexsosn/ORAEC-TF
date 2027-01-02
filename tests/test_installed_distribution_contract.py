@@ -18,6 +18,7 @@ import pytest
 from yaml import safe_load  # type: ignore[import-untyped]
 
 ROOT = Path(__file__).resolve().parents[1]
+TF_BUILD = (ROOT / "requirements/tf-build.txt").read_text().splitlines()[-1]
 
 
 def test_distribution_workflow_is_valid_yaml() -> None:
@@ -134,7 +135,7 @@ def test_portable_manifest_binds_real_wheel_bytes_and_released_metadata(
     wheelhouse.mkdir()
     oraec = _synthetic_wheel(
         wheelhouse, "oraec-tf",
-        requirement="tf-build==0.1.0rc1",
+        requirement=TF_BUILD,
     )
     tf_build = _synthetic_wheel(wheelhouse, "tf-build", version="0.1.0rc1")
     module = run_path(str(ROOT / "scripts" / "validate_wheelhouse_install.py"))
@@ -157,6 +158,8 @@ def test_portable_manifest_binds_real_wheel_bytes_and_released_metadata(
     [
         "",
         "tf-build>=0.1",
+        "tf-build==0.1.0rc1",
+        TF_BUILD.split("#", 1)[0],
         "tf-build @ git+https://github.com/alexsosn/tf-build.git@" + "0" * 40,
     ],
 )

@@ -1,4 +1,4 @@
-"""Issue #59: test real pip resolution, not a --no-deps installation."""
+"""Issue #59: a plain pip install and a prepared offline wheelhouse must both work."""
 
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from typing import Any
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+TF_BUILD = (ROOT / "requirements/tf-build.txt").read_text().splitlines()[-1]
 
 
 def _wheel(root: Path, name: str, version: str, *dependencies: str) -> Path:
@@ -35,10 +36,12 @@ def _verifier() -> dict[str, Any]:
     return run_path(str(ROOT / "scripts" / "validate_wheelhouse_install.py"))
 
 
-def test_package_requires_the_released_version_without_a_vcs_url() -> None:
+def test_package_requires_the_hash_pinned_release_wheel() -> None:
     project = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]
-    assert "tf-build==0.1.0rc1" in project["dependencies"]
-    assert not any("git+" in item for item in project["dependencies"])
+    # tf-build is not on PyPI: a bare version makes `pip install .` (Agora) fail.
+    assert TF_BUILD in project["dependencies"]
+    assert TF_BUILD.startswith("tf-build @ https://github.com/alexsosn/tf-build/releases/")
+    assert "#sha256=" in TF_BUILD
 
 
 @pytest.mark.parametrize("missing_dependency", [False, True])
@@ -47,7 +50,7 @@ def test_real_offline_resolver_and_relocatable_manifest(
 ) -> None:
     wheels = tmp_path / "original wheelhouse"
     wheels.mkdir()
-    _wheel(wheels, "oraec-tf", "0.1.0rc1", "tf-build==0.1.0rc1")
+    _wheel(wheels, "oraec-tf", "0.1.0rc1", TF_BUILD)
     tf_build = _wheel(wheels, "tf-build", "0.1.0rc1", "test-leaf==1.0")
     if not missing_dependency:
         _wheel(wheels, "test-leaf", "1.0")
@@ -71,15 +74,14 @@ def test_real_offline_resolver_and_relocatable_manifest(
         "assert shutil.which('git') is None\n"
         "assert version('test-leaf') == '1.0'\n",
     )
-    # No index, no Git, and pip must resolve tf-build's declared dependency.
+    # No index and no Git; an incomplete wheelhouse must still be rejected.
     monkeypatch.setenv("PIP_INDEX_URL", "https://example.invalid/never")
     monkeypatch.setenv("PIP_FIND_LINKS", "https://example.invalid/never")
     install = module["verify_installed_wheels"]
     if missing_dependency:
         with pytest.raises(subprocess.CalledProcessError) as error:
             install(source, lock, tmp_path / "venv", wheelhouse=moved)
-        assert "install" in error.value.cmd  # resolution fails before pip check/smoke
-        assert "--no-deps" not in error.value.cmd
+        assert error.value.cmd[-1] == "check"  # rejected before the smoke test
     else:
         # The documented CLI accepts relative paths while its subprocesses
         # deliberately run outside the source checkout.
@@ -92,7 +94,7 @@ def test_real_offline_resolver_and_relocatable_manifest(
 
 
 def test_manifest_rejects_substituted_release_wheel(tmp_path: Path) -> None:
-    _wheel(tmp_path, "oraec-tf", "0.1.0rc1", "tf-build==0.1.0rc1")
+    _wheel(tmp_path, "oraec-tf", "0.1.0rc1", TF_BUILD)
     _wheel(tmp_path, "tf-build", "0.1.0rc1")
     with pytest.raises(ValueError, match="SHA256"):
         _verifier()["write_hash_manifest"](tmp_path, tmp_path / "lock.txt")
@@ -102,7 +104,7 @@ def test_manifest_rejects_substituted_release_wheel(tmp_path: Path) -> None:
 def test_manifest_refuses_transitive_direct_url(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    _wheel(tmp_path, "oraec-tf", "0.1.0rc1", "tf-build==0.1.0rc1")
+    _wheel(tmp_path, "oraec-tf", "0.1.0rc1", TF_BUILD)
     tf_build = _wheel(tmp_path, "tf-build", "0.1.0rc1", "leaf@https://example.invalid/x.whl")
     writer = _verifier()["write_hash_manifest"]
     monkeypatch.setitem(

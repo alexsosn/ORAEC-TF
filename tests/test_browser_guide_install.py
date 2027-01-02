@@ -32,9 +32,9 @@ def test_browser_clone_install_uses_actual_hash_pinned_dependency() -> None:
     ]
     ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
     assert "python -m pip install -r requirements/tf-build.txt -e '.[dev]'" in ci
-    project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
-    assert "tf-build==0.1.0rc1" in project
     requirement = (ROOT / "requirements/tf-build.txt").read_text(encoding="utf-8")
+    project = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    assert requirement.splitlines()[-1] in project
     assert "tf_build-0.1.0rc1-py3-none-any.whl#sha256=" in requirement
 
 

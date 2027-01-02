@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=75"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,13 +8,13 @@ version = "0.1.0rc1"
 description = "Convert the Open Richly Annotated Egyptian Corpus to Text-Fabric"
 readme = "README.md"
 requires-python = ">=3.11"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
   { name = "Oleksandr (Alex) Sosnovshchenko" },
 ]
 dependencies = [
   "text-fabric>=13.1,<14",
-  "tf-build==0.1.0rc1",
+  "tf-build @ https://github.com/alexsosn/tf-build/releases/download/v0.1.0rc1/tf_build-0.1.0rc1-py3-none-any.whl#sha256=dff2a14c0299422b4716217d04e6d43b47e714f4dacdb21d9939292051e82c9a",
 ]
 
 [project.scripts]
@@ -22,7 +22,7 @@ oraec-tf = "oraec_tf.cli:main"
 
 [project.optional-dependencies]
 dev = [
-  "setuptools>=75",
+  "setuptools>=77",
   "mypy>=1.11",
   "pytest>=8",
   "ruff>=0.8",
