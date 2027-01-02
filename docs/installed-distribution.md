@@ -1,11 +1,11 @@
 # Published-wheel offline installation (ORAEC issue #59)
 
-ORAEC package metadata requires `tf-build==0.1.0rc1` by its hash-pinned GitHub
+ORAEC package metadata requires `tf-build==0.1.0rc3` by its hash-pinned GitHub
 release URL, because tf-build is not on PyPI. The independently published
-[tf-build prerelease](https://github.com/alexsosn/tf-build/releases/tag/v0.1.0rc1)
-is built from `65a3bbb42a238f2cd59931cca79ee01560fdd887`.
+[tf-build prerelease](https://github.com/alexsosn/tf-build/releases/tag/v0.1.0rc3)
+is built from `f7d89b458e67bd0e71f714a3900cfa5d2839a518`.
 Its pure-Python wheel SHA-256 is
-`dff2a14c0299422b4716217d04e6d43b47e714f4dacdb21d9939292051e82c9a`.
+`0ec0772628d4d6df1c6e641582d0a9111db9cd5f1483b2812afb1449b217a7cd`.
 See upstream [tf-build #60](https://github.com/alexsosn/tf-build/issues/60) and
 ORAEC-TF issue #59. This is a release candidate, with experimental upstream APIs.
 
@@ -69,9 +69,8 @@ the portable version/hash manifest for each platform, not wheel payloads.
 local-only wheel requirements prevent dependency fetching in this phase;
 Agora's execution network enforcement remains a separate host responsibility.
 
-## Remaining release scope
+## Scope
 
-A prepared wheelhouse is not a published ORAEC software release. Full pinned
-13,026-text source conservation, standard browser checks, independent final-head
-review and the software-only release remain gated by #12. Downstream Agora #224
-is separate. Karnak-bearing source/TF data are never distributed by this process.
+A prepared wheelhouse is not a published ORAEC software release; those are on the
+[releases page](https://github.com/alexsosn/ORAEC-TF/releases). Karnak-bearing
+source/TF data are never distributed by this process.

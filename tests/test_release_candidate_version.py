@@ -11,7 +11,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
 TF_BUILD = (ROOT / "requirements/tf-build.txt").read_text().splitlines()[-1]
-CANDIDATE = "0.1.0rc1"
+CANDIDATE = "0.1.0rc2"
 
 
 def _package_version() -> str:
@@ -53,10 +53,10 @@ def test_readme_clearly_identifies_published_candidate() -> None:
     assert f"/releases/tag/v{CANDIDATE}" in readme
     assert "https://doi.org/10.5281/zenodo.25841811" in readme
     assert "issue #12" in readme
-    assert "tf-build==0.1.0rc1" in readme
+    assert "tf-build==0.1.0rc3" in readme
 
 
-@pytest.mark.parametrize("version", ["0.1.0.dev0", "0.1.0", "0.1.0rc2"])
+@pytest.mark.parametrize("version", ["0.1.0.dev0", "0.1.0", "0.1.0rc1"])
 def test_verifier_rejects_wrong_oraec_wheel_version(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, version: str,
 ) -> None:
@@ -67,7 +67,7 @@ def test_verifier_rejects_wrong_oraec_wheel_version(
     wheels.mkdir()
     for name, release, requirement in (
         ("oraec-tf", version, TF_BUILD),
-        ("tf-build", "0.1.0rc1", ""),
+        ("tf-build", "0.1.0rc3", ""),
     ):
         normalized = name.replace("-", "_")
         path = wheels / f"{normalized}-{release}-py3-none-any.whl"

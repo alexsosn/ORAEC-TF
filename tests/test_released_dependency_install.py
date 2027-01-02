@@ -50,8 +50,8 @@ def test_real_offline_resolver_and_relocatable_manifest(
 ) -> None:
     wheels = tmp_path / "original wheelhouse"
     wheels.mkdir()
-    _wheel(wheels, "oraec-tf", "0.1.0rc1", TF_BUILD)
-    tf_build = _wheel(wheels, "tf-build", "0.1.0rc1", "test-leaf==1.0")
+    _wheel(wheels, "oraec-tf", "0.1.0rc2", TF_BUILD)
+    tf_build = _wheel(wheels, "tf-build", "0.1.0rc3", "test-leaf==1.0")
     if not missing_dependency:
         _wheel(wheels, "test-leaf", "1.0")
     module = _verifier()
@@ -63,7 +63,7 @@ def test_real_offline_resolver_and_relocatable_manifest(
     lock = tmp_path / "requirements.txt"
     writer(wheels, lock)
     assert "file:" not in lock.read_text()
-    assert "tf-build==0.1.0rc1 --hash=sha256:" in lock.read_text()
+    assert "tf-build==0.1.0rc3 --hash=sha256:" in lock.read_text()
     moved = tmp_path / "relocated wheelhouse"
     wheels.rename(moved)
     source = tmp_path / "source"
@@ -94,8 +94,8 @@ def test_real_offline_resolver_and_relocatable_manifest(
 
 
 def test_manifest_rejects_substituted_release_wheel(tmp_path: Path) -> None:
-    _wheel(tmp_path, "oraec-tf", "0.1.0rc1", TF_BUILD)
-    _wheel(tmp_path, "tf-build", "0.1.0rc1")
+    _wheel(tmp_path, "oraec-tf", "0.1.0rc2", TF_BUILD)
+    _wheel(tmp_path, "tf-build", "0.1.0rc3")
     with pytest.raises(ValueError, match="SHA256"):
         _verifier()["write_hash_manifest"](tmp_path, tmp_path / "lock.txt")
     assert not (tmp_path / "lock.txt").exists()
@@ -104,8 +104,8 @@ def test_manifest_rejects_substituted_release_wheel(tmp_path: Path) -> None:
 def test_manifest_refuses_transitive_direct_url(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    _wheel(tmp_path, "oraec-tf", "0.1.0rc1", TF_BUILD)
-    tf_build = _wheel(tmp_path, "tf-build", "0.1.0rc1", "leaf@https://example.invalid/x.whl")
+    _wheel(tmp_path, "oraec-tf", "0.1.0rc2", TF_BUILD)
+    tf_build = _wheel(tmp_path, "tf-build", "0.1.0rc3", "leaf@https://example.invalid/x.whl")
     writer = _verifier()["write_hash_manifest"]
     monkeypatch.setitem(
         writer.__globals__, "TF_BUILD_SHA256",

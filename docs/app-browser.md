@@ -38,8 +38,7 @@ sentence. Offline **dependency-resolving** wheel installation with the published
 hash-verified `tf-build` dependency has passed Linux and Windows installed
 smoke checks (closed issue #59). Build a platform-specific wheelhouse as
 explained in [the installed-distribution guide](installed-distribution.md).
-ORAEC-TF `0.1.0rc1` itself remains an **unpublished** software release
-candidate under issue #12.
+The current software prerelease is ORAEC-TF `0.1.0rc2`.
 
 ## Rebuild and browse from a software clone
 

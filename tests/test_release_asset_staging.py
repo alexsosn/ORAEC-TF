@@ -13,7 +13,7 @@ from typing import Any, cast
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.1.0rc1"
+VERSION = "0.1.0rc2"
 REVISION = "a" * 40
 
 
@@ -21,11 +21,11 @@ def _wheel(directory: Path, *, modified: bool = False, extra: str | None = None)
     directory.mkdir(parents=True, exist_ok=True)
     wheel = directory / f"oraec_tf-{VERSION}-py3-none-any.whl"
     members = {
-        "oraec_tf/__init__.py": b"__version__ = '0.1.0rc1'",
+        "oraec_tf/__init__.py": b"__version__ = '0.1.0rc2'",
         "oraec_tf/schema_core.json": b"{}" if not modified else b'{"changed":1}',
         "oraec_tf/tf_app/config.yaml": b"apiVersion: 3",
         f"oraec_tf-{VERSION}.dist-info/METADATA": (
-            b"Metadata-Version: 2.1\nName: oraec-tf\nVersion: 0.1.0rc1\n"
+            b"Metadata-Version: 2.1\nName: oraec-tf\nVersion: 0.1.0rc2\n"
         ),
         f"oraec_tf-{VERSION}.dist-info/WHEEL": b"Wheel-Version: 1.0\n",
         f"oraec_tf-{VERSION}.dist-info/RECORD": b"",

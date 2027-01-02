@@ -48,7 +48,7 @@ def test_installed_smoke_is_syntax_valid_and_checks_real_wheel_api() -> None:
         "ORAEC_SOURCE_TREE",
         "NativeCRIndex",
         "publish_path_no_clobber",
-        "0.1.0rc1",
+        "0.1.0rc2",
         "source-info",
         "bibliography",
     ):
@@ -98,7 +98,7 @@ def test_offline_wheelhouse_runs_real_windows_and_linux_installed_smokes() -> No
         "--no-index", "--find-links", "--require-hashes",
         "PIP_NO_INDEX", "ORAEC_SOURCE_TREE",
         "smoke_installed_distribution.py", "PATH", "sha256",
-        "Requires-Dist", "0.1.0rc1",
+        "Requires-Dist", "0.1.0rc2",
     ):
         assert literal in source, literal
     # A platform-specific venv/Scripts vs venv/bin layout must be resolved
@@ -116,7 +116,7 @@ def test_installed_distribution_rejects_git_on_smoke_path() -> None:
 
 
 def _synthetic_wheel(
-    root: Path, distribution: str, *, requirement: str = "", version: str = "0.1.0rc1",
+    root: Path, distribution: str, *, requirement: str = "", version: str = "0.1.0rc2",
 ) -> Path:
     normalized = distribution.replace("-", "_")
     file = root / f"{normalized}-{version}-py3-none-any.whl"
@@ -137,7 +137,7 @@ def test_portable_manifest_binds_real_wheel_bytes_and_released_metadata(
         wheelhouse, "oraec-tf",
         requirement=TF_BUILD,
     )
-    tf_build = _synthetic_wheel(wheelhouse, "tf-build", version="0.1.0rc1")
+    tf_build = _synthetic_wheel(wheelhouse, "tf-build", version="0.1.0rc3")
     module = run_path(str(ROOT / "scripts" / "validate_wheelhouse_install.py"))
     writer = cast(Callable[[Path, Path], dict[str, str]], module["write_hash_manifest"])
     monkeypatch.setitem(
@@ -158,7 +158,7 @@ def test_portable_manifest_binds_real_wheel_bytes_and_released_metadata(
     [
         "",
         "tf-build>=0.1",
-        "tf-build==0.1.0rc1",
+        "tf-build==0.1.0rc3",
         TF_BUILD.split("#", 1)[0],
         "tf-build @ git+https://github.com/alexsosn/tf-build.git@" + "0" * 40,
     ],
@@ -169,7 +169,7 @@ def test_portable_manifest_refuses_missing_or_mutable_tf_build_pin(
     wheels = tmp_path / "wheels"
     wheels.mkdir()
     _synthetic_wheel(wheels, "oraec-tf", requirement=requirement)
-    tf_build = _synthetic_wheel(wheels, "tf-build", version="0.1.0rc1")
+    tf_build = _synthetic_wheel(wheels, "tf-build", version="0.1.0rc3")
     module = run_path(str(ROOT / "scripts" / "validate_wheelhouse_install.py"))
     writer = cast(Callable[[Path, Path], dict[str, str]], module["write_hash_manifest"])
     monkeypatch.setitem(

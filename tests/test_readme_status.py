@@ -19,7 +19,7 @@ def test_readme_describes_implemented_schema_and_real_release_boundaries() -> No
         assert phrase not in readme
     for claim in (
         "schema v3", "2,930", "13,026", "815,026",
-        "0.1.0rc1", "no released TF corpus", "NativeCRIndex",
+        "0.1.0rc2", "no released TF corpus", "NativeCRIndex",
         "CC BY-SA", "Karnak", "network",
     ):
         assert claim.casefold() in readme.casefold(), claim
@@ -40,7 +40,7 @@ def test_readme_never_claims_unreleased_or_network_free_cold_install() -> None:
     assert "tf-build #60" in readme
     assert "ORAEC-TF issue #59" in readme
     assert "Agora #224" in readme
-    assert "tf-build==0.1.0rc1" in readme
+    assert "tf-build==0.1.0rc3" in readme
     assert "no publicly released" not in readme.casefold()
     assert "wheelhouse" in readme
 
