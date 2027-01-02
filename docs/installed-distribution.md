@@ -69,9 +69,8 @@ the portable version/hash manifest for each platform, not wheel payloads.
 local-only wheel requirements prevent dependency fetching in this phase;
 Agora's execution network enforcement remains a separate host responsibility.
 
-## Remaining release scope
+## Scope
 
-A prepared wheelhouse is not a published ORAEC software release. Full pinned
-13,026-text source conservation, standard browser checks, independent final-head
-review and the software-only release remain gated by #12. Downstream Agora #224
-is separate. Karnak-bearing source/TF data are never distributed by this process.
+A prepared wheelhouse is not a published ORAEC software release; those are on the
+[releases page](https://github.com/alexsosn/ORAEC-TF/releases). Karnak-bearing
+source/TF data are never distributed by this process.

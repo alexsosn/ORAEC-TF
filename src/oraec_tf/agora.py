@@ -182,7 +182,7 @@ def materialize(
                 )
             resolved_target.rmdir()
             removed_original_empty = True
-        # This syscall refuses any new destination created after removal.
+        # This refuses a destination created after removal, unless it is empty.
         # The preceding inode check reduces (but cannot completely eliminate)
         # the separate preexisting-empty ownership race.
         publish_path_no_clobber(stage, resolved_target)

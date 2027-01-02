@@ -98,14 +98,12 @@ symbolic link. TF is first assembled in a private sibling directory through
 tf-build's `BuildWorkspace`, validated from **raw .tf feature files** using
 `validate_tf_artifact(level="all")` (never trusting a newer compiled .tfx
 cache), then independently checked for ORAEC text/sentence/token/anchor
-conservation before atomic no-clobber publication. Conversion never silently
-replaces a destination created concurrently.
+conservation before publication. Conversion never replaces existing data.
 
 For compatibility, an existing **empty** destination is also accepted. It is
 removed only after source validation, temporarily remains absent while the
 private build runs, and is restored on a failed conversion **only if** no
-other actor created a replacement. A concurrently created destination is
-never overwritten, even when publication fails; existing nonempty paths and
+other actor created a replacement. Existing nonempty paths and
 symlinks remain forbidden. This is an ORAEC-specific output contract, not a
 new tf-build replacement API.
 
