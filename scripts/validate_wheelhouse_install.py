@@ -1,8 +1,8 @@
 """Cross-platform offline installed-wheel smoke for ORAEC-TF release issue #59.
 
 Wheel acquisition happens first, separately for each platform. The published
-tf-build wheel is checked against its release digest. Pip resolves ordinary
-version requirements using only the captured local wheels and their hashes.
+tf-build wheel is checked against its release digest. Pip installs exactly the
+captured local wheels by hash, and `pip check` rejects an incomplete set.
 """
 
 from __future__ import annotations
@@ -19,6 +19,10 @@ from pathlib import Path
 ORAEC_VERSION = "0.1.0rc1"
 TF_BUILD_VERSION = "0.1.0rc1"
 TF_BUILD_SHA256 = "dff2a14c0299422b4716217d04e6d43b47e714f4dacdb21d9939292051e82c9a"
+TF_BUILD_REQUIREMENT = (
+    "tf-build @ https://github.com/alexsosn/tf-build/releases/download/"
+    f"v{TF_BUILD_VERSION}/tf_build-{TF_BUILD_VERSION}-py3-none-any.whl#sha256={TF_BUILD_SHA256}"
+)
 
 
 def _wheel_metadata(path: Path) -> tuple[str, str, tuple[str, ...]]:
@@ -64,13 +68,14 @@ def write_hash_manifest(wheelhouse: Path, manifest: Path) -> dict[str, str]:
     if packages["tf-build"][0] != TF_BUILD_VERSION:
         raise ValueError("unexpected tf-build prerelease wheel version")
     dependencies = packages["oraec-tf"][1]
-    if not any(
-        item.replace(" ", "") == f"tf-build=={TF_BUILD_VERSION}"
-        for item in dependencies
-    ):
+    if TF_BUILD_REQUIREMENT not in dependencies:
         raise ValueError("wheel METADATA does not pin the released tf-build version")
-    if any("@" in item for _, requirements in packages.values() for item in requirements):
-        raise ValueError("offline wheel dependencies must not contain direct URLs")
+    if any(
+        "@" in item and item != TF_BUILD_REQUIREMENT
+        for _, requirements in packages.values()
+        for item in requirements
+    ):
+        raise ValueError("offline wheel dependencies must not contain other direct URLs")
     manifest.write_text("\n".join(rows) + "\n", encoding="utf-8")
     return checksums
 
@@ -105,8 +110,10 @@ def verify_installed_wheels(
         "ORAEC_SOURCE_TREE": str(source_tree.resolve()),
         "PATH": str(scripts),
     })
+    # The manifest already lists every wheel. Resolving dependencies here would
+    # make pip download tf-build's metadata URL; `pip check` covers completeness.
     subprocess.run([
-        str(interpreter), "-m", "pip", "install",
+        str(interpreter), "-m", "pip", "install", "--no-deps",
         "--no-index", "--no-cache-dir", "--only-binary=:all:", "--require-hashes",
         "--find-links", str(wheelhouse.resolve()),
         "-r", str(manifest.resolve()),

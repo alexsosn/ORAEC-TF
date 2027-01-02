@@ -64,18 +64,16 @@ oraec-tf verify-source upstream/corpus_raw_data
 
 The fetch command acquires the exact supported immutable Git commit into a clean detached checkout. Alternate revisions must also be full 40-hex commit IDs; branches, tags, abbreviated SHAs, and dirty worktrees are rejected. `verify-source` applies the same identity contract to an existing local checkout, requiring the Git **worktree root**. Acquisition uses tf-build's pinned, bounded Git subprocesses and atomic no-clobber publication; the published checkout retains neither the origin remote URL nor transient `FETCH_HEAD` metadata. Conversion itself remains network-free; Agora owns acquisition and then invokes ORAEC-TF on the verified local source directory.
 
-**Published dependency:** package metadata requires `tf-build==0.1.0rc1`.
-The online installation command above acquires the actual
+**Published dependency:** package metadata requires the hash-pinned `tf-build==0.1.0rc1`
 [tf-build release wheel](https://github.com/alexsosn/tf-build/releases/tag/v0.1.0rc1)
-through `requirements/tf-build.txt`, with its published SHA-256. No PyPI release
-is assumed, and installing the converter no longer requires Git. Git is still
+by direct URL, because tf-build is not on PyPI. Plain `pip install .` therefore
+works, and installing the converter no longer requires Git. Git is still
 needed for the separate source-acquisition command.
 
 For offline installation, first prepare a wheelhouse on the target platform
 using the checked-in `requirements/runtime.lock` and the published wheel.
-The Linux/Windows installed-distribution gate then runs normal pip dependency
-resolution with `--no-index --require-hashes`, local wheels and no Git; it checks
-the installed CLI, synthetic native TF, original CR/Unicode values and packaged
+The Linux/Windows installed-distribution gate then installs those wheels with
+`--no-index --require-hashes` and no Git; it checks the installed CLI, synthetic native TF, original CR/Unicode values and packaged
 standard app. Each target needs its own compatible wheelhouse. See
 [`docs/installed-distribution.md`](docs/installed-distribution.md).
 Upstream [tf-build #60](https://github.com/alexsosn/tf-build/issues/60) now has a

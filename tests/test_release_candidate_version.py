@@ -10,6 +10,7 @@ from runpy import run_path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
+TF_BUILD = (ROOT / "requirements/tf-build.txt").read_text().splitlines()[-1]
 CANDIDATE = "0.1.0rc1"
 
 
@@ -36,7 +37,6 @@ def test_release_candidate_metadata_is_frozen_and_consistent() -> None:
     ]
     assert project["version"] == CANDIDATE
     assert _package_version() == CANDIDATE
-    assert "tf-build==0.1.0rc1" in project["dependencies"]
     assert all("git+" not in requirement for requirement in project["dependencies"])
 
 
@@ -66,7 +66,7 @@ def test_verifier_rejects_wrong_oraec_wheel_version(
     wheels = tmp_path / "wheels"
     wheels.mkdir()
     for name, release, requirement in (
-        ("oraec-tf", version, "tf-build==0.1.0rc1"),
+        ("oraec-tf", version, TF_BUILD),
         ("tf-build", "0.1.0rc1", ""),
     ):
         normalized = name.replace("-", "_")

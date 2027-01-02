@@ -1,6 +1,7 @@
 # Published-wheel offline installation (ORAEC issue #59)
 
-ORAEC package metadata requires `tf-build==0.1.0rc1`. The independently published
+ORAEC package metadata requires `tf-build==0.1.0rc1` by its hash-pinned GitHub
+release URL, because tf-build is not on PyPI. The independently published
 [tf-build prerelease](https://github.com/alexsosn/tf-build/releases/tag/v0.1.0rc1)
 is built from `65a3bbb42a238f2cd59931cca79ee01560fdd887`.
 Its pure-Python wheel SHA-256 is
@@ -41,18 +42,19 @@ Review version and hash changes before regenerating it.
 ## What the offline phase proves
 
 The verifier checks the downloaded tf-build bytes against the published digest,
-checks ORAEC's wheel METADATA for the exact version requirement, and emits a
+checks ORAEC's wheel METADATA for that exact URL and hash, and emits a
 portable complete installation manifest of `name==version --hash=sha256:...`.
 It creates a new venv outside package source imports, removes Git from PATH,
-disables indexes and pip's cache, and runs **normal dependency resolution**:
+disables indexes and pip's cache, and installs exactly the listed wheels:
 
 ```bash
-python -m pip install --no-index --no-cache-dir --only-binary=:all: --require-hashes --find-links build/wheelhouse -r build/wheel-manifest.txt
+python -m pip install --no-deps --no-index --no-cache-dir --only-binary=:all: --require-hashes --find-links build/wheelhouse -r build/wheel-manifest.txt
 ```
 
 This command is illustrative: the verifier invokes the new venv's absolute
-interpreter with resolved manifest/wheelhouse paths. There is no `--no-deps`
-bypass. A missing transitive dependency fails; pip checks installed compatibility.
+interpreter with resolved manifest/wheelhouse paths. `--no-deps` keeps
+pip from downloading the tf-build URL again; the following `pip check` fails on any
+missing or incompatible transitive dependency.
 The manifest and wheels can be relocated together because the manifest contains
 no machine-specific absolute file URLs.
 
